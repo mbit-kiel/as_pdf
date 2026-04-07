@@ -1751,7 +1751,7 @@ end' ) );
         exit when t_ind <= 0;
         dbms_lob.copy( t_rv
                      , t_rv
-                     , dbms_lob.lobmaxsize
+                     , dbms_lob.getlength(t_rv) - t_ind + 1 
                      , t_ind + 1
                      , t_ind
                      );
